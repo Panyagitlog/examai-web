@@ -1,17 +1,19 @@
-import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { supabase } from "../services/supabase";
 
 export default function Dashboard() {
-  const navigate = useNavigate();
+  useEffect(() => {
+    testConnection();
+  }, []);
 
-  return (
-    <div style={{ padding: "30px" }}>
-      <h1>Student Dashboard</h1>
+  const testConnection = async () => {
+    const { data, error } = await supabase
+      .from("exams")
+      .select("*");
 
-      <p>Welcome to Online Examination System</p>
+    console.log("DATA:", data);
+    console.log("ERROR:", error);
+  };
 
-      <button onClick={() => navigate("/exam")}>
-        Start Exam
-      </button>
-    </div>
-  );
+  return <h1>Dashboard</h1>;
 }
